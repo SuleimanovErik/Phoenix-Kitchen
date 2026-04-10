@@ -1,0 +1,472 @@
+@import url('https://fonts.googleapis.com/css2?family=Alice&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alice&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+.aboutSection {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Фоновое изображение */
+.backgroundImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA==&auto=format&fit=crop&w=2070&q=80');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* Параллакс эффект */
+  z-index: 1;
+  animation: backgroundZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+/* Наложение для лучшей читаемости текста */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.7) 50%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+  backdrop-filter: blur(3px);
+  z-index: 2;
+}
+
+/* Все контентные элементы должны быть поверх фона */
+.containTitle,
+.about,
+.item,
+.imageContainer,
+.text {
+  position: relative;
+  z-index: 3;
+}
+
+.containTitle {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 40px;
+
+}
+
+.resTitle {
+  font-family: 'Alice', serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.titleText {
+  position: relative;
+  z-index: 2;
+}
+
+.titleUnderline {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(90deg, #ff6b35, #ffa62e);
+  opacity: 0.8;
+  z-index: 1;
+  border-radius: 6px;
+}
+
+/* Анимации при скролле */
+.animateOnScroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animateOnScroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.imageContainer.animateOnScroll {
+  transform: translateX(-30px) translateY(30px);
+}
+
+.imageContainer.animateOnScroll.visible {
+  transform: translateX(0) translateY(0);
+}
+
+.text.animateOnScroll {
+  transform: translateX(30px) translateY(30px);
+}
+
+.text.animateOnScroll.visible {
+  transform: translateX(0) translateY(0);
+}
+
+.about {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.imageContainer {
+  position: relative;
+}
+
+.imageWrapper {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+  transform: perspective(1000px) rotateY(-6deg);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.imageWrapper:hover {
+  transform: perspective(1000px) rotateY(-0deg);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 107, 53, 0.3);
+}
+
+.image {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+.imageOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(255, 107, 53, 0.2), rgba(255, 166, 46, 0.2));
+  pointer-events: none;
+}
+
+.imageBadge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #ff6b35, #ffa62e);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  animation: float 3s ease-in-out infinite;
+  z-index: 4;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.textContent {
+  padding: 30px 0;
+}
+
+.textTitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 25px;
+  line-height: 1.3;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.highlight {
+  background: linear-gradient(90deg, #ff6b35, #ffa62e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+.textParagraphs {
+  margin-bottom: 30px;
+}
+
+.paragraph {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 20px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.paragraph strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  background: rgba(255, 107, 53, 0.15);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.featureItem:hover {
+  background: rgba(255, 107, 53, 0.25);
+  transform: translateX(5px);
+  border-color: rgba(255, 107, 53, 0.3);
+}
+
+.featureIcon {
+  font-size: 1.2rem;
+  color: #ffa62e;
+}
+
+.featureText {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.cta {
+  margin-top: 30px;
+}
+
+.exploreButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  background: linear-gradient(135deg, #ff6b35, #ffa62e);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.exploreButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s;
+  z-index: -1;
+}
+
+.exploreButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.5);
+  gap: 15px;
+}
+
+.exploreButton:hover::before {
+  left: 100%;
+}
+
+.exploreButton:active {
+  transform: translateY(-1px);
+}
+
+.buttonArrow {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.exploreButton:hover .buttonArrow {
+  transform: translateX(5px);
+}
+
+/* Адаптивность */
+
+@media (max-width: 1024px) {
+  .item {
+    gap: 40px;
+  }
+  
+  .textTitle {
+    font-size: 1.8rem;
+  }
+  
+  .image {
+    height: 450px;
+  }
+  
+  .backgroundImage {
+    background-attachment: scroll; /* Отключаем параллакс на мобильных */
+  }
+}
+
+@media (max-width: 768px) {
+  .aboutSection {
+    padding: 60px 15px;
+  }
+  
+  .resTitle {
+    font-size: 2.8rem;
+  }
+  
+  .item {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .image {
+    height: 400px;
+  }
+  
+  .features {
+    grid-template-columns: 1fr;
+  }
+  
+  .textTitle {
+    font-size: 1.6rem;
+  }
+  
+  .paragraph {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .aboutSection {
+    padding: 40px 10px;
+  }
+  
+  .resTitle {
+    font-size: 2.2rem;
+  }
+  
+  .containTitle {
+    margin-bottom: 40px;
+  }
+  
+  .image {
+    height: 300px;
+  }
+  
+  .imageBadge {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+  }
+  
+  .textTitle {
+    font-size: 1.4rem;
+  }
+  
+  .exploreButton {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 24px;
+    font-size: 1rem;
+  }
+  
+  .features {
+    gap: 10px;
+  }
+  
+  .featureItem {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .resTitle {
+    font-size: 1.8rem;
+  }
+  
+  .image {
+    height: 250px;
+  }
+  
+  .textTitle {
+    font-size: 1.2rem;
+  }
+  
+  .paragraph {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+}
+
+/* Оптимизация производительности для фона */
+@media (prefers-reduced-motion: reduce) {
+  .backgroundImage {
+    animation: none;
+  }
+  
+  .imageBadge {
+    animation: none;
+  }
+  
+  .animateOnScroll {
+    transition: none;
+  }
+}

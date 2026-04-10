@@ -1,0 +1,511 @@
+.footer {
+  width: 100%;
+  background: linear-gradient(135deg, #1a1a1a 0%, #212121 100%);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ff6600, transparent);
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 60px 20px 40px;
+}
+
+/* Верхняя секция */
+.topSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.brand {
+  flex: 1;
+  min-width: 300px;
+}
+
+.logo {
+  font-style: italic;
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(45deg, #ff6600, #ff9900);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.5px;
+}
+
+.tagline {
+  color: #b0b0b0;
+  font-size: 1rem;
+  margin: 0;
+  font-weight: 300;
+}
+
+.socialSection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 15px;
+}
+
+.socialTitle {
+  color: #fff;
+  font-size: 1rem;
+  margin: 0;
+  font-weight: 500;
+}
+
+.socialLinks {
+  display: flex;
+  gap: 20px;
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.socialLink:hover {
+  background: #ff6600;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(255, 102, 0, 0.3);
+}
+
+.socialLink img {
+  width: 22px;
+  height: 22px;
+  filter: brightness(0) invert(1);
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  margin: 40px 0;
+}
+
+/* Секция ссылок */
+.linksSection {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  margin-bottom: 50px;
+}
+
+.linksColumn {
+  min-width: 200px;
+}
+
+.columnTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 20px 0;
+  color: #fff;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.columnTitle::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: #ff6600;
+}
+
+.linksList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.linksList li {
+  margin-bottom: 12px;
+}
+
+.link {
+  color: #b0b0b0;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 300;
+  transition: all 0.2s ease;
+  display: inline-block;
+  position: relative;
+  padding: 2px 0;
+}
+
+.link:hover {
+  color: #fff;
+  transform: translateX(6px);
+}
+
+.link::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #ff6600;
+  transition: width 0.5s ease;
+}
+
+.link:hover::before {
+  width: 100%;
+}
+
+/* Секция приложений (мобильная) */
+.mobileApps {
+  display: none;
+}
+
+.appsText {
+  color: #b0b0b0;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.appStores {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.appButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 140px;
+}
+
+.appButton:hover {
+  background: rgba(255, 102, 0, 0.2);
+  border-color: #ff6600;
+  transform: translateY(-2px);
+}
+
+.appIcon {
+  font-size: 1.2rem;
+}
+
+/* Рассылка новостей */
+.newsletter {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 30px;
+  margin: 40px 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.newsletterTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 20px 0;
+  color: #fff;
+}
+
+.newsletterForm {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.newsletterInput {
+  flex: 1;
+  min-width: 250px;
+  padding: 14px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.newsletterInput::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.newsletterInput:focus {
+  border-color: #ff6600;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.newsletterButton {
+  padding: 14px 30px;
+  background: linear-gradient(45deg, #ff6600, #ff9900);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.newsletterButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 102, 0, 0.4);
+}
+
+.newsletterNote {
+  color: #b0b0b0;
+  font-size: 0.85rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Нижняя секция */
+.bottomSection {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 25px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bottomContainer {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.copyright {
+  color: #b0b0b0;
+  font-size: 0.9rem;
+  margin: 0;
+  font-weight: 300;
+}
+
+.bottomLinks {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.bottomLink {
+  color: #b0b0b0;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.bottomLink:hover {
+  color: #ff6600;
+}
+
+.separator {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.credits {
+  color: #b0b0b0;
+  font-size: 0.9rem;
+  margin: 0;
+  font-weight: 300;
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+  .linksSection {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 60px;
+  }
+  
+  .container {
+    padding: 50px 20px 30px;
+  }
+  
+  .logo {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .topSection {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+  
+  .socialSection {
+    align-items: flex-start;
+  }
+  
+  .linksSection {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  
+  .mobileApps {
+    display: block;
+    order: 4;
+  }
+  
+  .newsletterForm {
+    flex-direction: column;
+  }
+  
+  .newsletterInput {
+    min-width: 100%;
+  }
+  
+  .bottomContainer {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+  
+  .bottomLinks {
+    justify-content: center;
+  }
+  
+  .divider {
+    margin: 30px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 40px 16px 25px;
+  }
+  
+  .logo {
+    font-size: 1.8rem;
+  }
+  
+  .socialLink {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .socialLink img {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .columnTitle {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+  }
+  
+  .link {
+    font-size: 0.9rem;
+  }
+  
+  .newsletter {
+    padding: 20px;
+  }
+  
+  .appButton {
+    min-width: 100%;
+    justify-content: center;
+  }
+  
+  .appStores {
+    flex-direction: column;
+  }
+  
+  .newsletterButton {
+    width: 100%;
+  }
+}
+
+/* Анимации */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.footer {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Эффекты ховера для ссылок */
+.linksList li {
+  position: relative;
+  overflow: hidden;
+}
+
+
+
+.linksList li:hover::before {
+  left: 0;
+  opacity: 1;
+}
+
+/* Поддержка темной темы */
+@media (prefers-color-scheme: light) {
+  .footer {
+    background: linear-gradient(135deg, #2a2a2a 0%, #333 100%);
+  }
+  
+  .newsletter {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Поддержка редукции движения */
+@media (prefers-reduced-motion: reduce) {
+  .footer {
+    animation: none;
+  }
+  
+  .socialLink,
+  .link,
+  .appButton,
+  .newsletterButton {
+    transition: none;
+  }
+  
+  .socialLink:hover,
+  .appButton:hover,
+  .newsletterButton:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,364 @@
+/* AdressButton.module.css - улучшенная версия */
+
+.container {
+  position: relative;
+}
+
+/* Основная кнопка */
+.button {
+  background: linear-gradient(135deg, #fc8e34 0%, #ff6600 100%);
+  border: none;
+  border-radius: 24px;
+  padding: 0 24px;
+  height: 45px;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(252, 142, 52, 0.3);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.button:hover {
+  box-shadow: 0 4px 12px rgba(252, 142, 52, 0.4);
+}
+
+.button:active {
+  box-shadow: 0 2px 4px rgba(252, 142, 52, 0.3);
+}
+
+/* Оверлей и модальное окно */
+.overlay {
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal {
+  background: white;
+  border-radius: 24px;
+  width: 900px;
+  max-width: 95vw;
+  height: 650px;
+  max-height: 90vh;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Заголовок */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.headerContent h3 {
+  font-size: 24px;
+  margin: 0;
+  color: #333;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+}
+
+.headerContent p {
+  margin: 8px 0 0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.closeButton {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  transition: all 0.2s;
+}
+
+.closeButton:hover {
+  color: #333;
+  background: #f5f5f5;
+}
+
+/* Поиск и кнопка сохранения */
+.searchContainer {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  align-items: center;
+}
+
+.inputWrapper {
+  position: relative;
+  flex: 1;
+}
+
+.input {
+  border-radius: 12px;
+  border: 1px solid #d9d9d9;
+  font-size: 16px;
+  height: 48px;
+  background: #fafafa;
+  transition: all 0.3s;
+}
+
+.input:hover {
+  background: #fff;
+}
+
+.input:focus {
+  box-shadow: 0 0 0 2px rgba(252, 142, 52, 0.1);
+}
+
+.clearButton {
+  color: #999;
+}
+
+.clearButton:hover {
+  color: #ff4d4f;
+}
+
+/* Кнопка сохранения с сердечкой */
+.saveButton {
+  height: 48px;
+  padding: 0 32px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #fc8e34 0%, #ff6600 100%);
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(252, 142, 52, 0.3);
+}
+
+.saveButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(252, 142, 52, 0.4);
+  background: linear-gradient(135deg, #ff6600 0%, #e55a00 100%);
+}
+
+.saveButton:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(252, 142, 52, 0.3);
+}
+
+.saveButton:disabled {
+  background: #f5f5f5;
+  color: #bfbfbf;
+  border-color: #d9d9d9;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.saveButton:disabled:hover {
+  transform: none;
+  box-shadow: none;
+  background: #f5f5f5;
+}
+
+/* Когда адрес сохранен */
+.saveButton:not(:disabled):global(.ant-btn-primary[disabled]) {
+  background: #52c41a !important;
+  border-color: #52c41a !important;
+  color: white !important;
+}
+
+/* Карта */
+.mapWrapper {
+  position: relative;
+  flex: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #f0f0f0;
+  background: #f5f5f5;
+}
+
+.locateButton {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  transition: all 0.3s;
+}
+
+.locateButton:hover {
+  background: #fc8e34;
+  color: white;
+  box-shadow: 0 4px 12px rgba(252, 142, 52, 0.3);
+}
+
+.locateButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Подсказка в футере */
+.footer {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.hint {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  background: #f9f9f9;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+
+.hint strong {
+  color: #333;
+}
+
+/* Загрузчик */
+.mapLoader {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+}
+
+.modalLoading {
+  position: relative;
+}
+
+.loaderOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+  border-radius: 24px;
+  gap: 16px;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to { 
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Адаптивность */
+@media screen and (max-width: 1060px) {
+  .button {
+    padding: 8px 16px;
+  }
+  
+  .button span:not(.anticon) {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .modal {
+    padding: 20px;
+    height: 500px;
+    width: 95vw;
+    margin: 16px;
+  }
+  
+  .headerContent h3 {
+    font-size: 20px;
+  }
+  
+  .searchContainer {
+    flex-direction: column;
+  }
+  
+  .saveButton {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .input {
+    height: 44px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .mapWrapper{
+    height: 340px;
+  }
+  .modal {
+    height: 400px;
+    padding: 16px;
+  }
+  
+  .headerContent h3 {
+    font-size: 18px;
+  }
+  
+  .headerContent p {
+    font-size: 13px;
+  }
+  
+  .saveButton {
+    height: 44px;
+    font-size: 15px;
+  }
+}
+
+
+
+.saveButton:hover:not(:disabled) {
+  animation: none;
+}

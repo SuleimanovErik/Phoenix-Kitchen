@@ -1,0 +1,233 @@
+.productCard {
+    width: 100%;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0px 8px 24px -4px #8888883D;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.imageContainer {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    height: 240px;
+}
+
+.imageContainer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px 16px 0 0;
+}
+
+.open {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #94C763;
+}
+
+.close {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #FFC94D
+}
+
+.statusBadge {
+    width: auto;
+    height: 36px;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: linear-gradient(180deg, rgba(170, 170, 170, 0.2) 0%, rgba(136, 136, 136, 0.2) 100%);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.statusBadgeNone {
+    width: auto;
+    height: 36px;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: linear-gradient(180deg, rgba(170, 170, 170, 0.2) 0%, rgba(136, 136, 136, 0.2) 100%);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+
+
+.productInfo {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #444;
+}
+
+.star {
+    margin-bottom: 5px;
+    color: gold;
+}
+
+.productName {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 5px 0;
+    font-family: "Inter", serif !important;
+}
+
+.restaurantName {
+    font-size: 15px;
+    font-weight: 600;
+    color: #818181;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.deliveryTime {
+    font-size: 15px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #323232;
+    margin: 5px 0;
+    font-family: "Inter", serif !important;
+}
+
+.titleProduct {
+    width: 98%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #ff6600;
+    font-family: "Inter", serif !important;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.saveButton {
+    width: 143px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: #FFF2E8;
+    border: none;
+    color: #FC8019;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+.saveButton:active {
+    transform: scale(0.98);
+}
+
+.addToCartButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 143px;
+    height: 40px;
+    background: #ff6600;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.deliveryTime img{
+        width: 30px;
+    }
+
+@media (max-width:420px) {
+    .saveButton {
+        width: 123px;
+    }
+
+    .addToCartButton {
+        width: 123px;
+    }
+
+
+}
+
+@media (max-width: 320px) {
+
+    .deliveryTime {
+        font-size: 14px;
+    }
+    .deliveryTime img{
+        width: 26px;
+    }
+}
+
+.saveButton,
+.addToCartButton {
+    transition: transform 0.1s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.saveButton:active,
+.addToCartButton:active {
+    transform: scale(0.95);
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.ratingContent {
+    margin-right: 3px;
+}
+
+.notFound {
+    width: 100%;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 500;
+    color: #888;
+    font-family: "Inter", serif !important;
+}

@@ -1,0 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+.contaninBanner {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+
+}
+
+.banner {
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 80%;
+  position: relative;
+  border-radius: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  height: 360px;
+  row-gap: 30px;
+  padding-top: 80px;
+  box-shadow: rgba(136, 165, 191, 0.48) 6px 2px 16px 0px, rgba(255, 255, 255, 0.8) -6px -2px 16px 0px;
+}
+
+.banner>div {
+  position: relative;
+  z-index: 5;
+}
+
+.ProductGrid {
+  padding: 20px;
+  margin: 0 auto;
+}
+
+.ProductGrid {
+  width: 80%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  place-items: center;
+  justify-content: center;
+  column-gap: 17px;
+  row-gap: 24px;
+}
+
+@media (max-width: 2000px) {
+  .ProductGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 1680px) {
+  .ProductGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1170px) {
+  .ProductGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+@media (max-width: 768px) {
+  .ProductGrid {
+    width: 100%;
+    grid-template-columns: repeat(1, 1fr);
+    place-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .ProductGrid {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 5;
+  width: 88%;
+  display: flex;
+  justify-content: start;
+  column-gap: 14px;
+  align-items: center;
+}
+
+.timeDelivery {
+  width: 140px;
+  height: 56px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.8);
+  border: 0;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  transition: background 0.1s;
+  min-width: 56px;
+  padding: 12px;
+  padding-right: 18px;
+  color: black;
+}
+
+.timeDelivery div {
+  width: 80%;
+  height: 56px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.Info {
+  width: 56px;
+  height: 56px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 0;
+  border-radius: 16px;
+  display: flex;
+  position: relative;
+  transition: background 0.1s;
+  min-width: 56px;
+  text-align: left;
+  padding: 12px;
+  padding-right: 18px;
+  color: black;
+}
+
+.Info img {
+  width: 42px;
+}
+
+.Rating {
+  width: 108px;
+  height: 56px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.8);
+  border: 0;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  transition: background 0.1s;
+  min-width: 56px;
+
+  padding: 12px;
+  padding-right: 18px;
+  color: black;
+}
+
+.Rating div {
+  width: 80%;
+  height: 56px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.Rating:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.timeDelivery:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.Info:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.Name {
+  width: 88%;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  font-size: 36px;
+  font-family: Roboto;
+  line-height: 50px;
+  column-gap: 3px;
+}
+
+.info:hover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.e {
+  font-size: 20px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+}
+
+.e2 {
+  color: rgb(92, 92, 92);
+  font-size: 16px;
+}
+
+.img {
+  width: 36px;
+}
+
+.modal {
+  z-index: 20000;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+}
+
+
+.modal {
+  z-index: 20000;
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(5px);
+}
+
+.fiterContain {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.fiterContain div {
+  display: flex;
+  max-width: 80%;
+  justify-content: center;
+  column-gap: 20px;
+}
+
+
+.filterNav {
+  width: 150px;
+  height: 47px;
+  border-radius: 10px;
+  background-color: #f0f6fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Noto Sans;
+  color: #323232 !important;
+  font-size: 17px;
+  font-weight: 500;
+  transition: color 0.3s ease-in-out, background-color 0.2s ease-in-out;
+  
+}
+
+.filterNav:hover {
+  color: #f93e03 !important;
+  background-color: #fff1f1;
+}
+@media (max-width: 767px) {
+  .fiterContain div {
+    justify-content: start;
+  }
+  .fiterContain{
+    overflow: auto;
+    display: none;
+  }
+  .filterNav{
+    width: 150px;
+  }
+  .banner{
+    width: 100%;
+    border-radius: 0px;
+  }
+  .contaninBanner{
+    width: 100%;
+    margin: 0px;
+  }
+}
+
+.filterNav.active {
+  background-color: #fff1f1;
+  color: #f93e03 !important;
+  font-weight: 600;
+}
+
+.ProductGrid {
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.ProductGrid.filtering {
+  opacity: 0;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeletonBanner {
+  width: 1200px;
+  height: 360px;
+  border-radius: 36px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+.skeletonFilterNav {
+  width: 150px;
+  height: 47px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  margin-right: 20px;
+}
+
+.productsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 30px;
+}
+.ProductGrid {
+  width: 80%;
+  margin: 0 auto;
+  padding: 40px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 28px;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.ProductGrid.filtering {
+  opacity: 0;
+  transform: translateY(10px);
+}
